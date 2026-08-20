@@ -1,0 +1,6 @@
+{
+  "name": "MathGuru AI — Your Personal Math Teacher",
+  "description": "Interactive AI-powered 24/7 mathematics tutor providing step-by-step problem solving, concept explanations, hint progression, dynamic practice, quizzes, and learning path tracking.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

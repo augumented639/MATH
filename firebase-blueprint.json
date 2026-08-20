@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "user": {
+      "title": "UserProfile",
+      "description": "Student profile with grade, math level, learning goals, XP, and streak",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "grade": { "type": "string", "maxLength": 50 },
+        "level": { "type": "string", "maxLength": 50 },
+        "learningGoals": { "type": "string", "maxLength": 500 },
+        "xp": { "type": "number" },
+        "streak": { "type": "number" },
+        "totalSolved": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["userId", "name", "email", "xp", "streak"]
+    },
+    "question": {
+      "title": "SolvedQuestion",
+      "description": "History of solved math problems by this student",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "question": { "type": "string", "maxLength": 2000 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "difficulty": { "type": "string", "maxLength": 50 },
+        "solution": { "type": "string", "maxLength": 8000 },
+        "finalAnswer": { "type": "string", "maxLength": 500 },
+        "isCorrect": { "type": "boolean" },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["questionId", "userId", "question", "topic", "createdAt"]
+    },
+    "conversation": {
+      "title": "Conversation",
+      "description": "AI Tutor chat sessions and message logs",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["conversationId", "userId", "title", "createdAt", "updatedAt"]
+    },
+    "quizResult": {
+      "title": "QuizResult",
+      "description": "Completed quiz scores, answers, and weak topics analytics",
+      "type": "object",
+      "properties": {
+        "quizId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "quizTitle": { "type": "string", "maxLength": 200 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "answers": { "type": "array" },
+        "weakTopics": { "type": "array" },
+        "completedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["quizId", "userId", "quizTitle", "score", "totalQuestions", "completedAt"]
+    },
+    "progress": {
+      "title": "TopicProgress",
+      "description": "Per-topic mastery metrics and accuracy",
+      "type": "object",
+      "properties": {
+        "progressId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "accuracy": { "type": "number" },
+        "questionsSolved": { "type": "number" },
+        "level": { "type": "string", "maxLength": 50 },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["progressId", "userId", "topic", "accuracy", "questionsSolved", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/user" },
+      "description": "Public and private profile data for the authenticated student"
+    },
+    "/users/{userId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/question" },
+      "description": "History of solved math problems by this user"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/conversation" },
+      "description": "AI Tutor chat sessions and messages"
+    },
+    "/users/{userId}/quizResults/{quizId}": {
+      "schema": { "$ref": "#/entities/quizResult" },
+      "description": "Completed quiz scores, answers, and weak topics"
+    },
+    "/users/{userId}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/progress" },
+      "description": "Per-topic mastery, accuracy, and study tracking"
+    }
+  }
+}

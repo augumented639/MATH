@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    border-color: var(--border, rgb(226 232 240 / 0.8));
+  }
+}
+
+.math-display {
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+/* KaTeX custom overrides for modern high-contrast readability */
+.katex {
+  font-size: 1.1em;
+  text-rendering: geometricPrecision;
+}
+.katex-display {
+  margin: 0.75em 0 !important;
+}

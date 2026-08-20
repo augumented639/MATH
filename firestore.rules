@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Security Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // User Profile Document
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false; // Disallow querying across all users to protect PII
+      allow create: if isOwner(userId) && isValidId(userId) &&
+        request.resource.data.userId == request.auth.uid;
+      allow update: if isOwner(userId) && isValidId(userId) &&
+        request.resource.data.userId == request.auth.uid;
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Subcollection: Solved Questions History
+      match /questions/{questionId} {
+        allow get, list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(questionId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(questionId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(questionId);
+      }
+
+      // Subcollection: AI Tutor Conversations
+      match /conversations/{conversationId} {
+        allow get, list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(conversationId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(conversationId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(conversationId);
+      }
+
+      // Subcollection: Quiz Results
+      match /quizResults/{quizId} {
+        allow get, list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(quizId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(quizId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(quizId);
+      }
+
+      // Subcollection: Topic Progress
+      match /progress/{progressId} {
+        allow get, list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId) && isValidId(userId) && isValidId(progressId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow update: if isOwner(userId) && isValidId(userId) && isValidId(progressId) &&
+          request.resource.data.userId == request.auth.uid;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(progressId);
+      }
+    }
+  }
+}
